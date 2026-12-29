@@ -1,6 +1,6 @@
 # File size and change proneness in Apache Commons
 
-**DOI:** [10.5281/zenodo.25741522](https://doi.org/10.5281/zenodo.25741522)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25741522-blue)](https://doi.org/10.5281/zenodo.25741522)
 
 Does a maintainability score help identify files that will change in the next release beyond what source line count already tells us?
 
@@ -46,7 +46,10 @@ The sampling frame covers one ecosystem. The file ranking excludes removed and r
 
 ## Research status
 
-This repository contains the replication materials for a research manuscript currently in preparation.
+The research manuscript is currently in preparation.
+
+Version 1.0.0 of the replication package is permanently archived
+on [Zenodo](https://doi.org/10.5281/zenodo.25741522).
 
 ## License
 
