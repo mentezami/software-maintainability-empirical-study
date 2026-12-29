@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use this replication package, please cite the software using this metadata."
 type: software
 title: "File size and change proneness in Apache Commons: Replication package"
+version: "1.0.0"
+doi: "10.5281/zenodo.25741522"
 authors:
   - family-names: "Entezami"
     given-names: "Mahmoudreza"

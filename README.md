@@ -1,5 +1,7 @@
 # File size and change proneness in Apache Commons
 
+**DOI:** [10.5281/zenodo.25741522](https://doi.org/10.5281/zenodo.25741522)
+
 Does a maintainability score help identify files that will change in the next release beyond what source line count already tells us?
 
 This replication package covers **120 releases of 24 Apache Commons libraries**. We compare a specified variant of the Maintainability Index with source line count on files that keep the same path across consecutive selected releases. A change means the sequence of non-comment tokens differs. This outcome measures edits, not maintenance effort.
@@ -44,7 +46,7 @@ The sampling frame covers one ecosystem. The file ranking excludes removed and r
 
 ## Research status
 
-This repository contains the replication materials for a research manuscript currently in preparation. Publication details and citation information will be added when available.
+This repository contains the replication materials for a research manuscript currently in preparation.
 
 ## License
 
@@ -53,5 +55,8 @@ This repository contains the replication materials for a research manuscript cur
 
 ## Citation
 
-If you use this replication package in your research,
-please refer to [CITATION.cff](CITATION.cff) for citation details.
+If you use this replication package in your research, please cite:
+
+Entezami, M. (2026). *File size and change proneness in Apache Commons: Replication package* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25741522
+
+Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
