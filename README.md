@@ -45,3 +45,13 @@ The sampling frame covers one ecosystem. The file ranking excludes removed and r
 ## Research status
 
 This repository contains the replication materials for a research manuscript currently in preparation. Publication details and citation information will be added when available.
+
+## License
+
+- **Software and documentation:** [MIT License](LICENSE.txt)
+- **Original research data, results, and figures:** [CC BY 4.0](LICENSE-DATA.md)
+
+## Citation
+
+If you use this replication package in your research,
+please refer to [CITATION.cff](CITATION.cff) for citation details.
