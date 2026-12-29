@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the software using this metadata."
+type: software
+title: "File size and change proneness in Apache Commons: Replication package"
+authors:
+  - family-names: "Entezami"
+    given-names: "Mahmoudreza"
+    orcid: "https://orcid.org/0000-0002-7045-9330"
+repository-code: "https://github.com/mentezami/software-maintainability-empirical-study"
+abstract: >-
+  Python scripts and data for comparing a Maintainability Index variant
+  with source line count when ranking files by their likelihood of change
+  across 120 releases of 24 Apache Commons libraries.
+keywords:
+  - software maintainability
+  - change proneness
+  - software evolution
+  - Apache Commons
+  - reproducibility
