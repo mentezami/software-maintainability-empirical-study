@@ -68,6 +68,55 @@ def compare(reference, result, strict=False):
           f"{max(differences, default=0):.3g}")
 
 
+def prepare_archives(work):
+    """Cache only verified source JARs. Keep TLS verification on for both clients."""
+    import json
+    import urllib.request
+    from urllib.error import URLError
+    from http.client import HTTPException
+
+    cache = root / "cache" / "sources"
+    cache.mkdir(exist_ok=True, parents=True)
+    local = work / "cache"
+    local.mkdir()
+    rows = [row for group in json.loads((work / "retrieval.json").read_text())
+            if len(group) == 5 for row in group]
+    for i, row in enumerate(rows, 1):
+        url, expected = row["url"], row["sha256"]
+        name = url.rsplit("/", 1)[-1]
+        if not url.startswith("https://repo.maven.apache.org/maven2/") or not name.endswith("-sources.jar"):
+            sys.exit(f"Unexpected source URL: {url}")
+        saved = cache / name
+        if saved.exists():
+            data = saved.read_bytes()
+        else:
+            print(f"Downloading {i}/{len(rows)}: {name}", flush=True)
+            try:
+                with urllib.request.urlopen(url, timeout=35) as response:
+                    data = response.read()
+            except (OSError, URLError, HTTPException) as exc:
+                print(f"Python download failed: {exc}. Trying curl.", flush=True)
+                binary = "/usr/bin/curl" if sys.platform == "darwin" else shutil.which("curl")
+                if not binary or not Path(binary).is_file():
+                    sys.exit(f"curl unavailable. Download failed for {url}")
+                response = subprocess.run([binary, "-q", "--fail", "--silent", "--show-error",
+                                          "--location", "--proto", "=https", "--retry", "2",
+                                          "--max-time", "90", url], stdout=subprocess.PIPE)
+                if response.returncode:
+                    sys.exit(f"Download failed for {url} (curl code {response.returncode}).")
+                data = response.stdout
+        actual = hashlib.sha256(data).hexdigest()
+        if actual != expected:
+            source = str(saved) if saved.exists() else url
+            sys.exit(f"SHA-256 mismatch for {source} ({len(data)} bytes).\nExpected {expected}\nReceived {actual}")
+        if not saved.exists():
+            pending = saved.with_suffix(".part")
+            pending.write_bytes(data)
+            pending.replace(saved)
+        (local / name).write_bytes(data)
+    print(f"Verified {len(rows)} source archive checksums.", flush=True)
+
+
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--rebuild", action="store_true", help="retrieve and reparse the 120 source archives")
@@ -90,6 +139,7 @@ with tempfile.TemporaryDirectory() as temp:
     run("tests.py")
     shutil.copy(root / "data/retrieval.json", work)
     if args.rebuild:
+        prepare_archives(work)
         run("measure.py")
         if (work / "files.csv").read_bytes() != (root / "data/files.csv").read_bytes():
             sys.exit("Rebuilt file measurements differ from the snapshot.")
